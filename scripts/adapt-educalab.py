@@ -161,6 +161,7 @@ def process_js(path, content):
         content,count=re.subn(r'function Jt\(\)\{.*?\}function Yt\(', home_fn+'function Yt(', content, count=1, flags=re.S)
         if count!=1:
             raise SystemExit('No se encontró la sección de productos de la portada.')
+        content=content.replace(',(0,I.jsx)(Jt,{})','')
     if path.name.startswith('templates-CJl'):
         content=content.replace('let p=n(`${r}/?template=${encodeURIComponent(e.templateId)}`);','let p=e.title.startsWith(`Sigma`)?`https://demo.educalabcr.tech/`:`/contacto`;')
         content=content.replace('${e.title} template preview','Vista de ${e.title}')
@@ -344,5 +345,18 @@ def publish_product_routes():
     sigma=DIST/'sigma'/'index.html'
     sigma.parent.mkdir(parents=True, exist_ok=True)
     sigma.write_text('<!doctype html><html lang="es"><meta charset="utf-8"><title>Sigma Docente · EducaLabCR</title><meta http-equiv="refresh" content="0;url=/docentes"><link rel="canonical" href="'+SITE+'/docentes/"><p><a href="/docentes">Continuar a Sigma Docente</a></p></html>')
+
+    home_asset=DIST/'assets'/'home-D0NzNBsQ.js'
+    home_version=hashlib.sha256(home_asset.read_bytes()).hexdigest()[:12]
+    home_entry=DIST/'assets'/'home-B-FeuebB.js'
+    home_entry.write_text(home_entry.read_text().replace(
+        'from"./home-D0NzNBsQ.js"',f'from"./home-D0NzNBsQ.js?v={home_version}"'
+    ))
+    home_index=DIST/'index.html'
+    html=home_index.read_text()
+    html=html.replace('import * as route2 from "/assets/home-B-FeuebB.js";',f'import * as route2 from "/assets/home-B-FeuebB.js?v={home_version}";')
+    html=html.replace('href="/assets/home-B-FeuebB.js"',f'href="/assets/home-B-FeuebB.js?v={home_version}"')
+    html=html.replace('href="/assets/home-D0NzNBsQ.js"',f'href="/assets/home-D0NzNBsQ.js?v={home_version}"')
+    home_index.write_text(html)
 
 if __name__=='__main__':main()
