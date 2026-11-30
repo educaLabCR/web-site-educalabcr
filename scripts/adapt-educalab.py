@@ -133,11 +133,6 @@ def process_js(path, content):
         if menu not in content:
             raise SystemExit('No se encontró el menú de productos para actualizarlo.')
         content=content.replace(menu, menu_next)
-        main_nav='w=[{label:`Inicio`,href:`/`},m,h,S,C]'
-        main_nav_next='w=[{label:`Inicio`,href:`/`},m,h,{label:`Relay`,href:`/relay`},S,C]'
-        if main_nav not in content:
-            raise SystemExit('No se encontró la navegación principal para agregar Relay.')
-        content=content.replace(main_nav, main_nav_next)
         content=content.replace('href:`/oferta-asincronica`,external:!0','href:`/oferta-asincronica`')
         content=content.replace('href:`/contacto`,external:!0','href:`/contacto`')
     if path.name.startswith(('founders-','designers-','content-creators-')):
