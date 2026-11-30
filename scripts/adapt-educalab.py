@@ -120,6 +120,10 @@ def process_js(path, content):
     if path.name.startswith('home-'):
         content=content.replace('children:(0,I.jsx)(y,{size:`100%`,playing:n})','children:(0,I.jsx)(`video`,{className:`brand-home-video`,src:`/brand/educalab-home.mp4`,poster:`/brand/educalab-home-poster.webp`,controls:!0,autoPlay:!ye(),muted:!0,loop:!0,playsInline:!0,preload:`metadata`,"aria-label":`Video de presentación de EducaLabCR`})',1)
         content=content.replace('aspect-[1100/596] w-full max-w-content','aspect-video w-full max-w-content',1)
+        if 'var Y=' in content:
+            content,count=re.subn(r'var Y=(\[.*?\]),Nt=Y\.map',r'var Y=\1.slice(0,4),Nt=Y.map',content,count=1,flags=re.S)
+            if count!=1:
+                raise SystemExit('No se encontró la lista de herramientas de la portada.')
         content=re.sub(r'var nn=3;function rn\(\).*?(?=function an\()', '', content, count=1, flags=re.S)
         content=content.replace(',(0,I.jsx)(rn,{})', '')
     if path.name.startswith('useIsMac-'):
