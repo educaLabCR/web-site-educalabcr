@@ -42,7 +42,72 @@ function kitVisual(item){
  if(item.image)return h('a',{href:item.href,className:'brand-product-image',children:h('img',{src:item.image,alt:item.title,loading:'lazy'})});
  return h('a',{href:item.href,className:'brand-product-image brand-product-mark',children:h('span',{children:item.mark})});
 }
+function tekuFigure(src,alt,caption,height=707,featured=false){return h('figure',{className:'teku-figure'+(featured?' teku-hero-figure':''),children:[h('img',{src,alt,width:1280,height,loading:featured?'eager':'lazy',decoding:'async'}),h('figcaption',{children:caption})]});}
+function tekuPage(p){
+ const pilot=p.links.find(link=>link.external)||p.links[0];
+ return hs(R.Fragment,{children:[
+  hs('header',{className:'teku-hero','data-brand-reveal':true,children:[
+   hs('div',{className:'teku-hero-copy',children:[
+    h('p',{className:'brand-eyebrow',children:'Piloto público · Investigación académica'}),
+    h('h1',{children:'Tu investigación avanza paso a paso.'}),
+    h('p',{className:'teku-lead',children:'TEKU te acompaña desde la idea inicial hasta la organización de capítulos, fuentes y decisiones. Vos revisás cada propuesta y elegís qué forma parte de tu trabajo.'}),
+    hs('div',{className:'teku-actions',children:[button('Abrir el piloto de TEKU',pilot.href,true),h('a',{href:'#recorrido',className:'teku-scroll-link',children:['Ver el recorrido',arrow()]})]}),
+    h('p',{className:'teku-hero-note',children:'Para personas que preparan una investigación, un proyecto académico o una tesis.'})
+   ]}),
+   tekuFigure('/brand/teku-overview.webp','Inicio de TEKU con una investigación de demostración y accesos al recorrido, la biblioteca y el editor.','Vista real del sistema con datos ficticios de demostración.',707,true)
+  ]}),
+  hs('section',{className:'teku-intro','data-brand-reveal':true,children:[
+   h('p',{className:'brand-eyebrow',children:'Cómo te acompaña'}),
+   h('h2',{children:'Un espacio para ordenar ideas, fuentes y decisiones.'}),
+   h('p',{children:'TEKU organiza la investigación en un recorrido visible. El tutor propone preguntas y opciones; la lectura de las fuentes y las decisiones finales siguen en tus manos.'})
+  ]}),
+  hs('section',{className:'teku-feature',id:'recorrido','data-brand-reveal':true,children:[
+   tekuFigure('/brand/teku-recorrido.webp','Recorrido guiado de TEKU con doce etapas y cinco hitos confirmados en un proyecto ficticio.','Vista real del recorrido guiado en una investigación de demostración.',707),
+   hs('div',{className:'teku-feature-copy',children:[
+    h('p',{className:'teku-feature-index',children:'01 · RECORRIDO GUIADO'}),
+    h('h2',{children:'Doce etapas para dar forma a tu investigación.'}),
+    h('p',{children:'Avanzá desde el contexto y la pregunta hasta el marco metodológico y la revisión integral. TEKU muestra qué etapas confirmaste y cuáles requieren trabajo.'}),
+    h('p',{className:'teku-feature-note',children:'Cada avance depende de tu revisión y confirmación.'})
+   ]})
+  ]}),
+  hs('section',{className:'teku-feature teku-feature-reverse',id:'tutor','data-brand-reveal':true,children:[
+   tekuFigure('/brand/teku-tutor.webp','Conversación de TEKU con el tutor y un borrador de investigación de demostración.','Vista real del tutor y el borrador con contenido ficticio.',662),
+   hs('div',{className:'teku-feature-copy',children:[
+    h('p',{className:'teku-feature-index',children:'02 · TUTOR DE INVESTIGACIÓN'}),
+    h('h2',{children:'Conversá, revisá y decidí qué guardar.'}),
+    h('p',{children:'El tutor te ayuda a precisar lo que querés comprender y puede cuestionar una idea o sugerir cómo empezar. Revisá sus propuestas antes de incorporarlas a tu investigación.'}),
+    h('p',{className:'teku-feature-note',children:'El tutor propone; vos decidís.'})
+   ]})
+  ]}),
+  hs('section',{className:'teku-feature',id:'fuentes','data-brand-reveal':true,children:[
+   tekuFigure('/brand/teku-biblioteca.webp','Biblioteca de TEKU con una búsqueda de referencias en Crossref.','Vista real de búsqueda bibliográfica en el piloto.',707),
+   hs('div',{className:'teku-feature-copy',children:[
+    h('p',{className:'teku-feature-index',children:'03 · BIBLIOTECA'}),
+    h('h2',{children:'Encontrá referencias y revisá su respaldo.'}),
+    h('p',{children:'Buscá referencias en Crossref y OpenAlex y conservá las que decidas usar. Los metadatos ayudan a encontrar publicaciones; el texto completo y el respaldo de cada afirmación se revisan por separado.'}),
+    h('p',{className:'teku-feature-note',children:'Una referencia encontrada no demuestra por sí sola lo que afirma tu texto.'})
+   ]})
+  ]}),
+  hs('section',{className:'teku-feature teku-feature-reverse',id:'tesis','data-brand-reveal':true,children:[
+   tekuFigure('/brand/teku-editor.webp','Editor de capítulos de TEKU con estado de guardado, versiones y panel de fuentes.','Vista real del editor en una investigación de demostración.',632),
+   hs('div',{className:'teku-feature-copy',children:[
+    h('p',{className:'teku-feature-index',children:'04 · EDITOR DE TESIS'}),
+    h('h2',{children:'Escribí por capítulos y conservá tus versiones.'}),
+    h('p',{children:'Organizá el manuscrito por capítulos. El editor muestra el estado de guardado y permite volver a versiones anteriores; los cambios también se guardan automáticamente.'}),
+    h('p',{className:'teku-feature-note',children:'La propuesta de escritura asistida está marcada como prototipo y requiere tu revisión antes de incorporarse.'})
+   ]})
+  ]}),
+  hs('section',{className:'teku-cta','data-brand-reveal':true,children:[
+   h('p',{className:'teku-feature-index',children:'PILOTO PÚBLICO'}),
+   h('h2',{children:'Empezá con una pregunta.'}),
+   h('p',{children:'Explorá el espacio de investigación de TEKU y conocé el recorrido desde el sistema.'}),
+   hs('div',{className:'teku-actions',children:[button('Abrir el piloto de TEKU',pilot.href,true),h('a',{href:'/productos',className:'teku-scroll-link',children:'Ver todos los productos'})]})
+  ]}),
+  h('p',{className:'brand-back-row',children:h('a',{href:'/productos',className:'brand-back',children:'← Volver a productos'})})
+ ]});
+}
 function productDetail(p){
+ if(p.slug==='teku')return tekuPage(p);
  return hs(R.Fragment,{children:[hs('header',{className:'brand-page-intro','data-brand-reveal':true,children:[h('p',{className:'brand-eyebrow',children:p.status+' · '+p.kicker}),h('h1',{children:p.name}),h('p',{children:p.summary})]}),hs('div',{className:'sigma-actions brand-detail-actions','data-brand-reveal':true,children:p.links.map(link=>button(link.label,link.href,link.external))}),hs('section',{className:'brand-reading',children:[hs('section',{'data-brand-reveal':true,children:[h('h2',{children:'Para quién es'}),h('p',{children:p.audience})]}),hs('section',{'data-brand-reveal':true,children:[h('h2',{children:'Qué incluye'}),h('div',{className:'brand-point-list',children:p.points.map(([title,text])=>hs('article',{children:[h('h3',{children:title}),h('p',{children:text})]},title))})]})]}),h('p',{className:'brand-back-row',children:h('a',{href:'/productos',className:'brand-back',children:'← Volver a productos'})})]});
 }
 function contactPage(){

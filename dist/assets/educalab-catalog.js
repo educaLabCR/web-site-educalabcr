@@ -54,14 +54,14 @@ export const teku={
  color:'#1d4e89',
  kicker:'Investigación',
  status:'Piloto público',
- image:null,
- home:'Piloto para construir una investigación doctoral paso a paso, con conversación, decisiones y fuentes.',
- summary:'El sitio publicado se titula «TEKU · Tu espacio de investigación» y se describe como un espacio para construir la investigación doctoral paso a paso, con conversación, decisiones y fuentes. El repositorio lo presenta como piloto, con tutor socrático y editor con fuentes.',
- audience:'Quien elabora una investigación, un proyecto o una tesis.',
+ image:'/brand/teku-overview.webp',
+ home:'Un piloto para afinar tu pregunta, explorar bibliografía y organizar tu tesis por etapas.',
+ summary:'TEKU es un piloto público para construir una investigación paso a paso: afinar la pregunta, consultar referencias y organizar capítulos, decisiones y versiones. El tutor propone; vos revisás qué incorporar.',
+ audience:'Personas que preparan una investigación, un proyecto académico o una tesis.',
  points:[
-  ['Paso a paso','La entrada pública habla de construir la investigación con conversación, decisiones y fuentes.'],
-  ['Tutor socrático','El repositorio describe un tutor que acompaña con preguntas.'],
-  ['Editor con fuentes','El documento y las fuentes se trabajan en el mismo espacio.']
+  ['Tutor socrático','Conversá sobre tu pregunta y revisá las propuestas antes de incorporarlas. Vos mantenés la decisión final.'],
+  ['Recorrido en 12 etapas','Ordená el contexto, la pregunta, los objetivos y el desarrollo metodológico. Cada hito queda sujeto a tu revisión.'],
+  ['Biblioteca y manuscrito','Consultá referencias en Crossref y OpenAlex, organizá capítulos y conservá versiones con guardado automático. Revisá cada fuente por separado.']
  ],
  links:[{href:'https://teku.educalabcr.tech/',label:'Abrir el piloto de TEKU',external:true}],
  todos:[]

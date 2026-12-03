@@ -255,6 +255,21 @@ def main():
             s=re.sub(r'<section\b(?=[^>]*\bid="blog")[^>]*>.*?</section>', '', s, count=1, flags=re.S)
         page.write_text(s)
     css=(DIST/'assets/root-CS2DxC5N.css');css.write_text(original('assets/root-CS2DxC5N.css')+'\n'+(ROOT/'scripts/educalab-brand.css').read_text()+'\n'+(ROOT/'scripts/educalab-relay.css').read_text())
+    # The base asset name comes from the retained reference build. Its contents
+    # change during adaptation, so include a content version to avoid serving a
+    # browser-cached copy after a deployment.
+    css_url='/assets/root-CS2DxC5N.css'
+    css_version=hashlib.sha256(css.read_bytes()).hexdigest()[:12]
+    versioned_css=css_url+'?v='+css_version
+    for page in DIST.rglob('*.html'):
+        content=page.read_text()
+        if css_url in content:
+            page.write_text(content.replace(css_url,versioned_css))
+    manifest=DIST/'assets/manifest-c95204a1.js'
+    if manifest.exists():
+        content=manifest.read_text()
+        if css_url in content:
+            manifest.write_text(content.replace(css_url,versioned_css))
     runtime=original('replica-runtime.js')+'\n'+(ROOT/'scripts/educalab-runtime.js').read_text()
     (DIST/'replica-runtime.js').write_text(runtime)
     (DIST/'assets/educalab-pages.js').write_text((ROOT/'scripts/educalab-pages.js').read_text())
@@ -295,7 +310,7 @@ def publish_product_routes():
     pages=[
       ('contacto','Contacto · EducaLabCR','Escriba a info@educalabcr.com o por WhatsApp al +506 7014 7031.','Contacto','Escríbanos.','Correo info@educalabcr.com y WhatsApp +506 7014 7031.','contacto',None),
       ('oferta-asincronica','Formación a la medida · EducaLabCR','Cursos y capacitaciones a la medida para docentes e instituciones.','Formación docente','Cursos a la medida.','EducaLabCR prepara la capacitación según el docente o la institución.','oferta',None),
-      ('teku','TEKU · EducaLabCR','Piloto de investigación y tesis, con tutor socrático.','Piloto público','TEKU','Espacio de investigación y escritura. El piloto está en línea.','producto','teku'),
+      ('teku','TEKU · Tu espacio de investigación · EducaLabCR','Investigá paso a paso: afiná tu pregunta, explorá bibliografía y organizá tu tesis con TEKU, un piloto público.','Piloto público','TEKU','Espacio de investigación y escritura. El piloto está en línea.','producto','teku'),
       ('luma','LUMA · EducaLabCR','Presentaciones que se convierten en clases guiadas.','Demostración pública','LUMA','Cree presentaciones y conviértalas en clases guiadas con voz, subtítulos y cursor sincronizado.','producto','luma'),
       ('relay','Relay · EducaLabCR','Agentes conversacionales. El panel está en línea.','Panel en línea','Relay','Agentes, conocimiento y conversación en tiempo real.','producto','relay'),
       ('idoneidad','Práctica de idoneidad docente · EducaLabCR','Simulador de las pruebas de idoneidad docente del MEP.','Simulador en línea','Práctica de idoneidad docente','Casos pedagógicos y tutoría de inteligencia artificial.','producto','idoneidad'),
@@ -340,6 +355,9 @@ def publish_product_routes():
     brand.mkdir(exist_ok=True)
     (brand/'educalab-relay-card.svg').write_text((ROOT/'scripts'/'educalab-relay-card.svg').read_text())
     for src in (ROOT/'design'/'relay').glob('*'):
+        if src.suffix.lower() in {'.webp','.png','.svg'}:
+            (brand/src.name).write_bytes(src.read_bytes())
+    for src in (ROOT/'design'/'teku').glob('*'):
         if src.suffix.lower() in {'.webp','.png','.svg'}:
             (brand/src.name).write_bytes(src.read_bytes())
     sigma=DIST/'sigma'/'index.html'
