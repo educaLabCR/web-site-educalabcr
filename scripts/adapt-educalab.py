@@ -307,6 +307,7 @@ def main():
 def publish_product_routes():
     """Static shells and router entries for contact, training and product pages."""
     shell=(DIST/'docentes'/'index.html').read_text()
+    css_version=hashlib.sha256((DIST/'assets'/'root-CS2DxC5N.css').read_bytes()).hexdigest()[:12]
     pages=[
       ('contacto','Contacto · EducaLabCR','Escriba a info@educalabcr.com o por WhatsApp al +506 7014 7031.','Contacto','Escríbanos.','Correo info@educalabcr.com y WhatsApp +506 7014 7031.','contacto',None),
       ('oferta-asincronica','Formación a la medida · EducaLabCR','Cursos y capacitaciones a la medida para docentes e instituciones.','Formación docente','Cursos a la medida.','EducaLabCR prepara la capacitación según el docente o la institución.','oferta',None),
@@ -376,5 +377,68 @@ def publish_product_routes():
     html=html.replace('href="/assets/home-B-FeuebB.js"',f'href="/assets/home-B-FeuebB.js?v={home_version}"')
     html=html.replace('href="/assets/home-D0NzNBsQ.js"',f'href="/assets/home-D0NzNBsQ.js?v={home_version}"')
     home_index.write_text(html)
+
+    # Several branded modules keep stable filenames from the reference build.
+    # Fingerprint their imports and route entries so browsers do not keep an
+    # older product page after the static host receives a new build.
+    pages_asset=DIST/'assets'/'educalab-pages.js'
+    catalog_asset=DIST/'assets'/'educalab-catalog.js'
+    catalog_version=hashlib.sha256(catalog_asset.read_bytes()).hexdigest()[:12]
+    pages_source=pages_asset.read_text().replace('./educalab-catalog.js',f'./educalab-catalog.js?v={catalog_version}')
+    pages_asset.write_text(pages_source)
+    pages_version=hashlib.sha256(pages_asset.read_bytes()).hexdigest()[:12]
+    for asset in (DIST/'assets').glob('*.js'):
+        if asset in {pages_asset,catalog_asset}:
+            continue
+        source=asset.read_text()
+        source=source.replace('./educalab-pages.js',f'./educalab-pages.js?v={pages_version}')
+        source=source.replace('./educalab-catalog.js',f'./educalab-catalog.js?v={catalog_version}')
+        if source!=asset.read_text():
+            asset.write_text(source)
+
+    manifest_path=DIST/'assets'/'manifest-c95204a1.js'
+    raw=manifest_path.read_text()
+    prefix,payload=raw.split('=',1)
+    payload=payload.strip()
+    semicolon=payload.endswith(';')
+    if semicolon:
+        payload=payload[:-1]
+    data=json.loads(payload)
+    module_urls={}
+    for route in data.get('routes',{}).values():
+        module_url=route.get('module','')
+        if module_url.startswith('/assets/'):
+            asset=DIST/'assets'/module_url.split('?',1)[0].rsplit('/',1)[-1]
+            if asset.exists():
+                source=asset.read_text()
+                if 'educalab-pages.js' in source or 'educalab-catalog.js' in source:
+                    version=hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
+                    base_url=module_url.split('?',1)[0]
+                    route['module']=base_url+'?v='+version
+                    module_urls[base_url]=route['module']
+        route['imports']=[
+            '/assets/educalab-pages.js?v='+pages_version if path.split('?',1)[0]=='/assets/educalab-pages.js' else
+            '/assets/educalab-catalog.js?v='+catalog_version if path.split('?',1)[0]=='/assets/educalab-catalog.js' else path
+            for path in route.get('imports',[])
+        ]
+        route['css']=[
+            '/assets/root-CS2DxC5N.css?v='+css_version if path.split('?',1)[0]=='/assets/root-CS2DxC5N.css' else path
+            for path in route.get('css',[])
+        ]
+    manifest_path.write_text(prefix+'='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+(';' if semicolon else ''))
+    manifest_version=hashlib.sha256(manifest_path.read_bytes()).hexdigest()[:12]
+    runtime=DIST/'replica-runtime.js'
+    runtime_version=hashlib.sha256(runtime.read_bytes()).hexdigest()[:12]
+    for page in DIST.rglob('*.html'):
+        html=page.read_text()
+        html=re.sub(r'/assets/root-CS2DxC5N\.css(?:\?v=[^"\s]*)?',
+                    '/assets/root-CS2DxC5N.css?v='+css_version,html)
+        for original_url,versioned_url in module_urls.items():
+            html=re.sub(re.escape(original_url)+r'(?!\?v=)',versioned_url,html)
+        html=re.sub(r'/assets/manifest-c95204a1\.js(?:\?v=[^"\s]*)?',
+                    '/assets/manifest-c95204a1.js?v='+manifest_version,html)
+        html=re.sub(r'/replica-runtime\.js(?:\?v=[^"\s]*)?',
+                    '/replica-runtime.js?v='+runtime_version,html)
+        page.write_text(html)
 
 if __name__=='__main__':main()

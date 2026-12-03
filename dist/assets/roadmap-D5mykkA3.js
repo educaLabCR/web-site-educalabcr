@@ -1,1 +1,1 @@
-import {page,metaFor} from "./educalab-pages.js";export default page("novedades");export function meta(a){return metaFor("novedades",undefined,a);}
+import {page,metaFor} from "./educalab-pages.js?v=f5623712fc65";export default page("novedades");export function meta(a){return metaFor("novedades",undefined,a);}

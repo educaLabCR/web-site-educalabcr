@@ -2,7 +2,7 @@ import {t as jsxRuntime} from './jsx-runtime-rUtgpg-a.js';
 import {O as getReact,i as withRoute} from './components-BPw7i0Mu.js';
 import {o as gsap} from './gsap-0lxUgJa2.js';
 import {t as Footer} from './Footer-BCcEDLg4.js';
-import {sigma} from './educalab-catalog.js';
+import {sigma} from './educalab-catalog.js?v=c3c80b15fb8e';
 const {jsx:h,jsxs:hs}=jsxRuntime(),R=getReact();
 function action(text,href,secondary=false,external=false){return h('a',{href,className:secondary?'sigma-link':'brand-button',target:external?'_blank':undefined,rel:external?'noopener noreferrer':undefined,children:text+(secondary?' ↗':' →')});}
 function SigmaTeachers(){
